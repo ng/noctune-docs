@@ -661,7 +661,7 @@ pnpm tutorials:caption-video .tutorial-output/windows-app/video \
 ## Dental charts (episode 15, early preview)
 
 Web only, one episode with both species: a dog (Murphy, a full COHAT with review flags) for the
-drawer, playback, review and saving, and a cat (Tigger, tooth resorption over two visits) for
+drawer, the tooth lines, tooth notes, playback and review, and a cat (Tigger, tooth resorption over two visits) for
 comparing and confirming. The workflow is the same for both, so per-species episodes would repeat
 the same narration; the series plan splits episodes by platform, not species. The story is
 `dental-charts-web.json`. It says **early preview** on the opening card, in the narration, in each
@@ -675,13 +675,14 @@ committed synthetic-speech recording of its invented dictation
 (`scripts/dental-samples/recordings/*.m4a`, Git LFS; run `git lfs pull` in the Core checkout). The
 shots serve it for the encounter's signed audio key with byte ranges
 (`capture/support/dental-samples.mjs`), so the player plays and seeks real audio, and the chart's
-quotes seek to where each tooth was said. The shots are written for the UI after Core's dental
-charting follow-up (`feat/dental-charting-followup`): the **Dental Chart** tab, quadrant headings,
-and play/pause on a quote in the tooth's window. Capture from a Core checkout that has the
-follow-up and the docs capture seeder.
+quotes seek to where each tooth was said. The shots are written for the UI of Core `94049ec5`: a line for
+every tooth beside the mouth, AVDC codes read in words on hover, tooth notes under the chart and in
+the side pane's **Tooth Notes** tab, the tooth editor as a side-pane tab with play/pause on its
+quote, **Correct** / **Incorrect** review, and the review banner's tooth list. Capture from a Core
+checkout at or after that commit, with the docs capture seeder.
 
-`dental-chart-dog`, `dental-quote-play`, `dental-review-save`, `dental-compare-cat` and
-`dental-confirm-cat` reset their sample chart to its seeded state first (`current = original`, no
+`dental-chart-dog`, `dental-notes`, `dental-quote-play`, `dental-review-save`, `dental-compare-cat`
+and `dental-confirm-cat` reset their sample chart to its seeded state first (`current = original`, no
 edits or confirmation); the two that save also restore it afterwards.
 
 ### App audio
@@ -717,7 +718,7 @@ The times, for one segment:
 git -C /absolute/path/to/noctune-core lfs pull --include "scripts/dental-samples/recordings/*"
 pnpm tutorials:capture-web /absolute/path/to/noctune-docs /absolute/path/to/noctune-core \
   .tutorial-output/web-dental \
-  dental-drawer,dental-listen,dental-chart-dog,dental-quote-play,dental-review-save,dental-compare-cat,dental-confirm-cat
+  dental-drawer,dental-listen,dental-chart-dog,dental-notes,dental-quote-play,dental-review-save,dental-compare-cat,dental-confirm-cat
 pnpm tutorials:prepare-media tutorials/dental-charts-web.json .tutorial-output/web-dental \
   .tutorial-output/dental-charts-web/prepared
 pnpm tutorials:narrate .tutorial-output/dental-charts-web/prepared/story.json \

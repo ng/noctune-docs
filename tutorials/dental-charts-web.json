@@ -4,19 +4,19 @@
   "kicker": "DENTAL CHARTS",
   "tagline": "Early preview · dogs and cats",
   "transition": 0.3,
-  "cover": 30,
+  "cover": 45,
   "scenes": [
     {
       "id": "dental-intro",
       "platform": "web",
-      "headline": ["Dental charts.", "Early preview."],
+      "headline": ["Dental charts,", "from your dictation."],
       "brandCard": ["Dental charts · Early preview", "Sample dictations, synthetic voices"],
-      "narration": "This is an early preview of dental charting in noctune. Every chart in this video comes from a sample dictation, read by a synthetic voice. No real patients."
+      "narration": "This is dental charting in noctune, an early preview. Every chart in this video comes from a sample dictation, read by a synthetic voice. No real patients."
     },
     {
       "id": "dental-drawer",
       "platform": "web",
-      "headline": ["Pick Dental Procedure.", "The chart comes too."],
+      "headline": ["Pick Dental Procedure.", "The chart comes with it."],
       "narration": "Record the dental exam the way you dictate it now. Choose the Dental Procedure template, and the New Encounter drawer adds a dental chart. With any other template, add it with the Add button."
     },
     {
@@ -30,22 +30,28 @@
     {
       "id": "dental-chart-dog",
       "platform": "web",
-      "headline": ["Every tooth,", "drawn and in words."],
-      "narration": "noctune writes the note, then the Dental Chart tab. The mouth is drawn tooth by tooth, with each quadrant listed beside it in words. A tooth nobody mentioned stays uncharted. Where noctune is unsure, it flags the tooth for you instead of guessing."
+      "headline": ["Every tooth,", "on its own line."],
+      "narration": "noctune writes the note, then the Dental Chart tab. Every tooth gets a line beside the mouth, running in to the tooth, in the abbreviations you would write yourself. Point at a code to read it in words, with its AVDC definition. Teeth noctune is unsure of are marked for review, not guessed."
+    },
+    {
+      "id": "dental-notes",
+      "platform": "web",
+      "headline": ["Longer findings", "become tooth notes."],
+      "narration": "When a finding is too long for its line, the line keeps the codes and the rest becomes a tooth note under the chart, also in the Tooth Notes tab. Point at a row, and its note lights up."
     },
     {
       "id": "dental-quote-play",
       "platform": "web",
       "headline": ["Hear what", "was said."],
       "hold": 9.5,
-      "narration": "Click a flagged tooth to open it. The transcript heard one of four, here. Press play on the quote to hear it.",
+      "narration": "Click a flagged tooth, and its editor opens beside the chart. Here, the transcript misheard the tooth number. Press play on the quote to hear what was said.",
       "start": 3.5
     },
     {
       "id": "dental-review-save",
       "platform": "web",
-      "headline": ["You decide.", "Then it's reviewed."],
-      "narration": "Check it against the recording, then mark it reviewed. That saves the tooth and clears its flag. Confirm chart stays off until every flag has been looked at."
+      "headline": ["Correct or Incorrect.", "You decide."],
+      "narration": "If the tooth is right as charted, click Correct, and its flag clears. Incorrect takes you straight to the value in doubt. The review banner lists every tooth still flagged, and Confirm Chart waits until each one is answered."
     },
     {
       "id": "dental-compare-cat",
@@ -57,12 +63,12 @@
       "id": "dental-confirm-cat",
       "platform": "web",
       "headline": ["Confirm it.", "Then download."],
-      "narration": "When you've checked the chart, confirm it. Download it as a PDF or an image. Until a chart is confirmed, every download is marked as a draft."
+      "narration": "When you've checked the chart, confirm it. Download it as a PDF or an image, with every tooth on its own line, and a blank line to write on for each tooth nobody mentioned. Until a chart is confirmed, every download is marked as a draft."
     },
     {
       "id": "dental-limits",
       "platform": "web",
-      "headline": ["Early preview.", "Your feedback counts."],
+      "headline": ["Early preview.", "Tell us what's missing."],
       "instructionTitle": "What to expect",
       "instructionStyle": "checklist",
       "instructionCard": [
@@ -78,7 +84,7 @@
       "platform": "web",
       "headline": ["Try it", "in early preview."],
       "brandCard": ["noctune.ai"],
-      "narration": "noctune. Dental charts, in early preview."
+      "narration": "That's dental charts in noctune, in early preview. Try it on your next dental."
     }
   ]
 }

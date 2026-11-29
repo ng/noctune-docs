@@ -29,5 +29,20 @@
       "dental-compare-cat.png": "abb9e4e16ad6951e9243ce79a364cc190c8c22f72c77b952d5196f813cc04340"
     },
     "compareCrop": "88 190 860 484"
+  },
+  "dentalSocial": {
+    "captures": "capture/dental-authenticated.spec.ts, \"dental charts — marketing sources\" (deviceScaleFactor 2)",
+    "coreCommit": "94049ec5",
+    "fixture": "Dental samples in the capture user's personal workspace (Murphy, Tigger); invented dictations, synthetic voices",
+    "sha256": {
+      "cat-callouts.png": "54a4c09e9bd1f50a9dd6f90c65f772d42d9f1cae6344ea061993386012900a28",
+      "cat-located.png": "8d34e039b43267e0a15e489df7ce2fba4d41afe94fbbf270228d01b54fe0edb0",
+      "dog-callouts.png": "eefdc549824a10c2c35fdb6ccb874bbb2bd6797bcf95df6a4ba5fdcb52c22530",
+      "dog-line-108.png": "78c5ef55b2a4971270aaad937b14a1c5c8b0bcbc8f3643fae4b01568279813ac",
+      "dog-quote-108.txt": "c3b03e7ffca8be1de7c32bf1bd1ebfaf246277de0a13e6fac178ce11ecb39083",
+      "dog-review-banner.png": "123d19557cec57f30c8ccb7612ca10f8b48c872688e0673c45c7ccc26989d930",
+      "dog-tooth-editor.png": "3d55f1804b676d119fc53501f1a2087248fa2f96c2db7a73fa607c3dfc1122f3",
+      "dog-tooth-notes.png": "8b54fdaf28d3b46f8267b42de971261007776566454614f06fd6147e2d49624b"
+    }
   }
 }
