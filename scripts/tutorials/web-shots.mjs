@@ -704,6 +704,55 @@ const dentalShots = {
       await page.keyboard.press('Escape')
       await wait(2000)
     },
+  }, // The confirmed chart goes out with the discharge as a PDF. The chart is
+  // confirmed off camera in \`ready\`; the email is never sent (Escape closes it).
+  'dental-send-cat': {
+    path: encounter(DENTAL.tigger.id),
+    setup: dentalSetup,
+    reset: (db) => resetDentalChart(db, DENTAL.tigger),
+    restore: (db) => resetDentalChart(db, DENTAL.tigger),
+    disclosure: dentalDisclosure,
+    ready: async (page) => {
+      await dentalEncounterReady(page, DENTAL.tigger)
+      await openDentalChart(page)
+      const header = page.getByTestId('dental-chart-header')
+      await header.getByRole('button', { name: 'Confirm Chart' }).click()
+      await expect(header).toContainText('Confirmed')
+      await page.getByRole('tab', { name: 'Discharge Notes', exact: true }).click()
+      await expect(page.getByRole('button', { name: 'Send Email' })).toBeVisible()
+      // Confirming just now makes the sample discharge older than its chart; the
+      // notice is about the sample's history, not the send, so close it off camera.
+      const notice = page.getByTestId('discharge-chart-out-of-date')
+      await expect(notice).toBeVisible({ timeout: 15000 })
+      await notice.getByRole('button', { name: 'Close' }).click()
+      await expect(notice).toBeHidden()
+    },
+    act: async (page) => {
+      await wait(1200)
+      await point(page.getByRole('button', { name: 'Send Email' }))
+      await point(page.getByRole('menuitem', { name: /Send discharge notes/ }))
+      const dialog = page.getByRole('dialog')
+      await expect(
+        dialog.getByRole('heading', { name: 'Send Discharge Notes', exact: true }),
+      ).toBeVisible()
+      await wait(1000)
+      const to = dialog.getByLabel('To')
+      await point(to, 250)
+      await to.pressSequentially('tiggers.owner@example.test', { delay: 30 })
+      await to.press('Enter')
+      await wait(900)
+      const attach = dialog.getByTestId('dental-chart-attach')
+      await attach.evaluate((element) =>
+        element.scrollIntoView({ block: 'center', behavior: 'smooth' }),
+      )
+      await wait(1200)
+      const box = attach.getByRole('checkbox', { name: 'Attach dental chart (PDF)' })
+      await point(box)
+      await expect(box).toBeChecked()
+      await wait(5000)
+      await page.keyboard.press('Escape')
+      await wait(1500)
+    },
   },
 }
 

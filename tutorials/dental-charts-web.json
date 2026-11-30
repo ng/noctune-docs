@@ -66,6 +66,14 @@
       "narration": "When you've checked the chart, confirm it. Download it as a PDF or an image, with every tooth on its own line, and a blank line to write on for each tooth nobody mentioned. Until a chart is confirmed, every download is marked as a draft."
     },
     {
+      "id": "dental-send-cat",
+      "platform": "web",
+      "headline": ["Send it", "with the discharge."],
+      "narration": "You can also send the chart with the discharge. In the discharge email, check Attach dental chart, and the client gets it as a PDF. A chart that isn't confirmed yet goes out marked as a draft.",
+      "start": 2,
+      "hold": 1.5
+    },
+    {
       "id": "dental-limits",
       "platform": "web",
       "headline": ["Early preview.", "Tell us what's missing."],

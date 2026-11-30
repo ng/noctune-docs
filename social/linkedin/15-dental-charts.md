@@ -83,7 +83,8 @@ noctune.ai
 
 - Watch the full captioned export and confirm each line above appears in it: the drawer chip,
   the tooth lines and a code read in words, tooth notes, playback of a quote, a flagged tooth
-  marked Correct, the review list, comparison, confirming. Remove any line whose scene was cut.
+  marked Correct, the review list, comparison, confirming, attaching the chart to the discharge
+  email. Remove any line whose scene was cut.
 - The walkthrough link only shows the video once the episode is published.
 - Keep "early preview" in the post body. Do not add accuracy or time-saved claims; "done twice"
   describes the usual workflow, not a measured saving.

@@ -681,9 +681,9 @@ the side pane's **Tooth Notes** tab, the tooth editor as a side-pane tab with pl
 quote, **Correct** / **Incorrect** review, and the review banner's tooth list. Capture from a Core
 checkout at or after that commit, with the docs capture seeder.
 
-`dental-chart-dog`, `dental-notes`, `dental-quote-play`, `dental-review-save`, `dental-compare-cat`
-and `dental-confirm-cat` reset their sample chart to its seeded state first (`current = original`, no
-edits or confirmation); the two that save also restore it afterwards.
+`dental-chart-dog`, `dental-notes`, `dental-quote-play`, `dental-review-save`, `dental-compare-cat`,
+`dental-confirm-cat` and `dental-send-cat` reset their sample chart to its seeded state first
+(`current = original`, no edits or confirmation); the three that save also restore it afterwards.
 
 ### App audio
 
@@ -718,7 +718,7 @@ The times, for one segment:
 git -C /absolute/path/to/noctune-core lfs pull --include "scripts/dental-samples/recordings/*"
 pnpm tutorials:capture-web /absolute/path/to/noctune-docs /absolute/path/to/noctune-core \
   .tutorial-output/web-dental \
-  dental-drawer,dental-listen,dental-chart-dog,dental-notes,dental-quote-play,dental-review-save,dental-compare-cat,dental-confirm-cat
+  dental-drawer,dental-listen,dental-chart-dog,dental-notes,dental-quote-play,dental-review-save,dental-compare-cat,dental-confirm-cat,dental-send-cat
 pnpm tutorials:prepare-media tutorials/dental-charts-web.json .tutorial-output/web-dental \
   .tutorial-output/dental-charts-web/prepared
 pnpm tutorials:narrate .tutorial-output/dental-charts-web/prepared/story.json \
