@@ -139,6 +139,11 @@
       "description": "Zod is pinned in pnpm-workspace.yaml because Nextra 4.6.1 rejects its layout props with Zod 4.4+. Remove this rule with the pin once https://github.com/shuding/nextra/issues/4989 is fixed.",
       "matchPackageNames": ["zod"],
       "allowedVersions": "<4.4.0"
+    },
+    {
+      "description": "Hold the changelog preset below 10: conventional-changelog-conventionalcommits@10 needs conventional-changelog-writer@9, but @semantic-release/release-notes-generator still ships writer 8, and the release job fails in generateNotes. Lift once the generator moves to writer 9.",
+      "matchPackageNames": ["conventional-changelog-conventionalcommits"],
+      "allowedVersions": "<10"
     }
   ]
 }
