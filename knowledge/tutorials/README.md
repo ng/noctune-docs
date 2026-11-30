@@ -665,8 +665,8 @@ drawer, the tooth lines, tooth notes, playback and review, and a cat (Tigger, to
 comparing and confirming. The workflow is the same for both, so per-species episodes would repeat
 the same narration; the series plan splits episodes by platform, not species. The story is
 `dental-charts-web.json`. It says **early preview** on the opening card, in the narration, in each
-scene's footer, and on the closing card, and says the charts come from sample dictations read by
-synthetic voices.
+scene's footer, and on the closing card, and says the charts come from sample dictations, with no
+real patients. It doesn't call out the synthetic voices.
 
 The samples come from Core's docs capture seeder (`scripts/dental-samples/docs-capture.ts`), in the
 capture user's **personal** workspace, so practice shots are unchanged; the dental shots set the
@@ -693,8 +693,7 @@ Playwright's screencast has no sound. A shot with `appAudio` (here `dental-liste
 them into clip-time segments of the file it served (`scripts/tutorials/app-audio.mjs`). The capture
 manifest keeps the file beside the clip with its SHA-256; `prepare-media` copies it into `media/`
 as `<scene>-app.m4a` and puts the segments on the scene; the renderer mixes those seconds of that
-file in at full level and adds the scene's label to the footer ("Sample dictation · synthetic
-voice"). The sound is the bytes the browser played, at the positions it played them.
+file in at full level and adds the scene's label to the footer ("Sample dictation"). The sound is the bytes the browser played, at the positions it played them.
 
 The times, for one segment:
 

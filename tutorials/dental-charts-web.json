@@ -10,8 +10,8 @@
       "id": "dental-intro",
       "platform": "web",
       "headline": ["Dental charts,", "from your dictation."],
-      "brandCard": ["Dental charts · Early preview", "Sample dictations, synthetic voices"],
-      "narration": "This is dental charting in noctune, an early preview. Every chart in this video comes from a sample dictation, read by a synthetic voice. No real patients."
+      "brandCard": ["Dental charts · Early preview", "Sample dictations, no real patients"],
+      "narration": "This is dental charting in noctune, an early preview. Every chart in this video comes from a sample dictation. No real patients."
     },
     {
       "id": "dental-drawer",
@@ -70,7 +70,7 @@
       "platform": "web",
       "headline": ["Send it", "with the discharge."],
       "narration": "You can also send the chart with the discharge. In the discharge email, check Attach dental chart, and the client gets it as a PDF. A chart that isn't confirmed yet goes out marked as a draft.",
-      "start": 2,
+      "start": 7.5,
       "hold": 1.5
     },
     {

@@ -430,7 +430,7 @@ async function installPlanRewriteFixture(page) {
 // lines, the tooth editor as a side-pane tab, Correct / Incorrect review, the
 // banner's tooth list, and tooth notes under the chart.
 const dentalDisclosure = 'Early preview · sample dictation'
-const dictationLabel = 'Sample dictation · synthetic voice'
+const dictationLabel = 'Sample dictation'
 
 async function dentalSetup(page, ctx) {
   await usePersonalWorkspace(page.context(), ctx.baseURL)
@@ -705,7 +705,7 @@ const dentalShots = {
       await wait(2000)
     },
   }, // The confirmed chart goes out with the discharge as a PDF. The chart is
-  // confirmed off camera in \`ready\`; the email is never sent (Escape closes it).
+  // confirmed off camera in \`ready\`; the email is never sent.
   'dental-send-cat': {
     path: encounter(DENTAL.tigger.id),
     setup: dentalSetup,
@@ -749,9 +749,9 @@ const dentalShots = {
       const box = attach.getByRole('checkbox', { name: 'Attach dental chart (PDF)' })
       await point(box)
       await expect(box).toBeChecked()
-      await wait(5000)
-      await page.keyboard.press('Escape')
-      await wait(1500)
+      // Hold on the ticked box to the end of the scene. The email is never sent;
+      // the shot ends with the dialog open and \`restore\` resets the chart.
+      await wait(12000)
     },
   },
 }
