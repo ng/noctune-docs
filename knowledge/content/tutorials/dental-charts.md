@@ -17,6 +17,6 @@ Incorrect, compare with the patient's last chart, then confirm it and download o
 
 ## On the web
 
-Tutorial video (dental-charts-web) is not yet published.
+[Video: Dental charts — web (early preview)](https://docs-media.noctune.ai/assets/6850a12ff0e3c3400f471ef2b57337962cf4b8c12ffafbcdaa716dfe32996490/dental-charts-web.mp4)
 
 Every step is covered in full in [Dental charts](../encounters/dental-charts.md).
