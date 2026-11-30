@@ -4,6 +4,30 @@ title: CHANGELOG
 description: Versioned release history for noctune documentation.
 ---
 
+## [1.5.0](https://github.com/ng/noctune-docs/compare/v1.4.0...v1.5.0) (2026-11-30)
+
+### Features
+
+- add iPhone video walkthroughs to the iOS support page ([#93](https://github.com/ng/noctune-docs/issues/93)) ([0aaad27](https://github.com/ng/noctune-docs/commit/0aaad27d3d558340823d01c72a8f57df00af27bf))
+- add narrated tutorials with browser frames and captions ([#73](https://github.com/ng/noctune-docs/issues/73)) ([b8298c0](https://github.com/ng/noctune-docs/commit/b8298c0eb94c1aeca4749521a53dd5527f44459f))
+- add Sentinel tutorial episodes ([#83](https://github.com/ng/noctune-docs/issues/83)) ([375a39c](https://github.com/ng/noctune-docs/commit/375a39cfac2f4521168f5b9b59017cbdc93ca7e4))
+- build recorded tutorials and reusable marketing assets ([#74](https://github.com/ng/noctune-docs/issues/74)) ([b786ba4](https://github.com/ng/noctune-docs/commit/b786ba49364daebe646930766ef819fb29dad9e9))
+- **deps-major:** Update dotenv dependency dotenv to v18 ([#70](https://github.com/ng/noctune-docs/issues/70)) ([08269ae](https://github.com/ng/noctune-docs/commit/08269ae098c97215191bf51dd08756a36428b371))
+- **deps-major:** Update pnpm pnpm to v12 ([#69](https://github.com/ng/noctune-docs/issues/69)) ([aeae376](https://github.com/ng/noctune-docs/commit/aeae376b6a62a96a03e7b354ab93b46e0d479e34))
+- **deps-major:** Update remark-mdx-frontmatter dependency remark-mdx-frontmatter to v6 ([#72](https://github.com/ng/noctune-docs/issues/72)) ([e6d58ac](https://github.com/ng/noctune-docs/commit/e6d58acff38e1fdc2ac6c1c52ef34f94c6e7850f))
+- publish a docs search index so noctune Core's global search can surface guides ([#121](https://github.com/ng/noctune-docs/issues/121)) ([fb39e91](https://github.com/ng/noctune-docs/commit/fb39e9131c7459e7bd2a1bebf114143582eeeb7e))
+- publish all 14 reviewed tutorial episodes to the docs ([#89](https://github.com/ng/noctune-docs/issues/89)) ([344679e](https://github.com/ng/noctune-docs/commit/344679efa1089bda869dde66e83b1df2d9c15b01))
+- publish listened-to tutorials from a dedicated CDN and embed them in the docs ([#84](https://github.com/ng/noctune-docs/issues/84)) ([0b7d500](https://github.com/ng/noctune-docs/commit/0b7d50076f1259e4d01affa02f36130e98ed6a13))
+- **tutorials:** add email templates episode (10) ([#101](https://github.com/ng/noctune-docs/issues/101)) ([308fbbe](https://github.com/ng/noctune-docs/commit/308fbbe62c384023f2fe99ce40d13cd12ed260a3))
+
+### Bug Fixes
+
+- **build:** use TypeScript compatibility API with Next ([62a70dc](https://github.com/ng/noctune-docs/commit/62a70dc91a4e229d547a5db8a5abfafa6dee1381))
+- **deps:** pin Zod for Nextra compatibility ([cc080b4](https://github.com/ng/noctune-docs/commit/cc080b47a13ade31de5e5007905bc9e01df3e562)), closes [shuding/nextra#4989](https://github.com/shuding/nextra/issues/4989)
+- pin Next.js to 16.3.6 because 16.4 Vercel builds emit no HTML for Pagefind ([#113](https://github.com/ng/noctune-docs/issues/113)) ([b26781f](https://github.com/ng/noctune-docs/commit/b26781f570581ef9654af2f9d9cbd7fa427031b9))
+- **release:** pin the changelog preset to v9 so release notes generate ([#168](https://github.com/ng/noctune-docs/issues/168)) ([7cf60f6](https://github.com/ng/noctune-docs/commit/7cf60f6636214afdfa539ef0df91f8c26469efdd))
+- require patched Node.js 24 runtime ([#104](https://github.com/ng/noctune-docs/issues/104)) ([8aface5](https://github.com/ng/noctune-docs/commit/8aface509fbd6fac7f3b8a38c5e298b80c751d27))
+
 ## [1.4.0](https://github.com/ng/noctune-docs/compare/v1.3.4...v1.4.0) (2026-07-29)
 
 ## [1.3.4](https://github.com/ng/noctune-docs/compare/v1.3.3...v1.3.4) (2026-07-24)
