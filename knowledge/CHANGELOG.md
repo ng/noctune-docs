@@ -4,6 +4,12 @@ title: CHANGELOG
 description: Versioned release history for noctune documentation.
 ---
 
+## [1.5.1](https://github.com/ng/noctune-docs/compare/v1.5.0...v1.5.1) (2026-11-30)
+
+### Bug Fixes
+
+- stop loading Roboto from Google Fonts for the footer ([#170](https://github.com/ng/noctune-docs/issues/170)) ([4af138d](https://github.com/ng/noctune-docs/commit/4af138dcf529f992046f763934bd3537cca4e6ad))
+
 ## [1.5.0](https://github.com/ng/noctune-docs/compare/v1.4.0...v1.5.0) (2026-11-30)
 
 ### Features
