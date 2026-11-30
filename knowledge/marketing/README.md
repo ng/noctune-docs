@@ -112,8 +112,33 @@ Run `pnpm marketing:render` and inspect each dental export. The export script re
 that doesn't re-encode to the committed WebP, so only verified captures can be used.
 
 [`dental-charts-one-pager.md`](dental-charts-one-pager.md) is a one-page introduction to forward
-to a veterinarian, with eight captures, a placeholder for the video link, and the questions we want
+to a veterinarian, with ten captures, a placeholder for the video link, and the questions we want
 answered. Replace the video placeholder once the episode is published.
+
+### Social squares and flyer
+
+`scripts/marketing/render-dental-social.mjs` renders the dental posts and flyer into
+`exports/dental/`, each in two variants: `-preview` (an **In preview** chip above the headline) and
+`-try-now` (a **New** chip and "Try it now", for once dental charting is on for everyone).
+
+| File in `exports/dental/`                    | Headline                                | Dimensions  |
+| -------------------------------------------- | --------------------------------------- | ----------- |
+| `noctune-dental-social-dog-<variant>.png`    | You say the teeth. noctune charts them. | 2160 × 2160 |
+| `noctune-dental-social-cat-<variant>.png`    | Resorption, staged and charted.         | 2160 × 2160 |
+| `noctune-dental-social-review-<variant>.png` | Not sure? It asks.                      | 2160 × 2160 |
+| `noctune-dental-flyer-<variant>.png`         | You say the teeth. noctune charts them. | 2400 wide   |
+
+Their product images are parts of the real UI at twice the pixel density, written to
+`.capture/marketing/dental/` by the `dental charts — marketing sources` tests in
+`capture/dental-authenticated.spec.ts` (run with `pnpm screenshots:update --grep "dental charts"`).
+To refresh them, copy the files the layouts use into `source/dental/social/`, look at each one,
+then record their SHA-256 and the Core commit under `dentalSocial` in `source/manifest.json`. The
+renderer refuses a source whose hash doesn't match. It crops and scales the sources but never
+draws over them; the type is Roboto, vendored in `fonts/roboto/` under the SIL Open Font License.
+
+```sh
+node scripts/marketing/render-dental-social.mjs
+```
 
 See [tutorial tooling](../tutorials/README.md) for capture and video generation.
 The original source SVG templates use asset placeholders; standalone SVGs containing

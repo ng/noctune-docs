@@ -156,8 +156,19 @@ export async function publish({
   const approved = catalog.episodes.filter(isApproved)
   for (const episode of catalog.episodes.filter((episode) => !isApproved(episode)))
     log(`[skipped] ${episode.id}: full listen not recorded in tutorials/episodes.json`)
+  // An approved episode that is already published and has no local delivery
+  // keeps its receipt entry: renders stay on the machine that made them, and
+  // its objects are immutable on the CDN. A new approval must have its files.
+  const local = approved.filter((episode) => {
+    if (fs.existsSync(path.join(delivery, episode.id, 'manifest.json'))) return true
+    if (previous.videos[episode.id]) {
+      log(`[kept] ${episode.id}: already published; no local delivery to re-check`)
+      return false
+    }
+    throw Error(`${episode.id}: approved but not in ${delivery}; run pnpm tutorials:index first`)
+  })
   // Validate every approved delivery before any upload.
-  const sources = approved.map((episode) => {
+  const sources = local.map((episode) => {
     const dir = path.join(delivery, episode.id)
     const file = path.join(dir, 'walkthrough-clean.mp4')
     const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json')))

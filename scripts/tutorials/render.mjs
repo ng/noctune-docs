@@ -423,10 +423,14 @@ export async function render(timelineDir, output, roots) {
             `<text x="${left}" y="${370 + i * (fontSize + 14)}" font-size="${fontSize}" font-weight="700">${escape(line)}</text>`,
         )
         .join('')
+      // Scene progress runs centered along the bottom, between the captioned
+      // export's caption box (ends at y 1009) and the footer line, so it never
+      // passes behind the app window however many scenes there are.
+      const barsLeft = 960 - (story.scenes.length * 55 - 13) / 2
       const bars = story.scenes
         .map(
           (_, i) =>
-            `<rect x="${left + i * 55}" y="860" width="42" height="4" rx="2" fill="${i <= index ? '#11736F' : '#D2E2DC'}"/>`,
+            `<rect x="${barsLeft + i * 55}" y="1020" width="42" height="4" rx="2" fill="${i <= index ? '#11736F' : '#D2E2DC'}"/>`,
         )
         .join('')
       const frame =
