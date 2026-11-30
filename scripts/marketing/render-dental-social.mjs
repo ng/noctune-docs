@@ -137,11 +137,14 @@ function flyer({ chip, cta, ctaLine }) {
 h1{font-size:84px;margin-top:28px}
 .sub{font-size:28px;margin-top:22px;max-width:980px}
 .grid{display:grid;grid-template-columns:640px 1fr;gap:40px;margin-top:48px;align-items:start}
-.say{background:#eef7f5;border:1px solid #cfe5e1;border-radius:16px;padding:26px 28px}
+.say{background:#fff;border:1px solid #d3e5e1;border-radius:16px;padding:26px 28px;
+  box-shadow:0 1px 3px rgba(0,0,0,.08),0 18px 48px rgba(26,92,87,.12)}
 .label{font-size:14px;font-weight:700;letter-spacing:.12em;color:${DARK};text-transform:uppercase}
 .quote{font-size:21px;line-height:1.5;margin-top:10px;font-style:italic;color:${INK}}
 .lands{margin-top:22px}
-.lands .card{margin-top:10px;border-radius:10px}
+.lands .line{margin-top:12px;padding:10px 14px;background:#e6f2ef;border:1px solid #c6ddd8;border-radius:10px}
+.lands .line .card{background:transparent;box-shadow:none;border-radius:0}
+.lands .line img{mix-blend-mode:multiply}
 .cap{font-size:18px;line-height:1.45;color:${MUTED};margin-top:12px}
 .note{font-size:16px;color:${MUTED};margin-top:6px}
 .points{margin-top:34px;display:flex;flex-direction:column;gap:26px}
@@ -173,7 +176,7 @@ Dogs and cats.</p>
       <p class="quote">${texts['dog-quote-108']}</p>
       <div class="lands"><div class="label">What lands on the chart</div>
         <p class="note">Everything said about 108 during the exam, on one line.</p>
-        ${shot('dog-line-108', { crop: [0.03, 0.15, 0.94, 0.7] })}</div>
+        <div class="line">${shot('dog-line-108', { crop: [0.03, 0.22, 0.94, 0.62] })}</div></div>
     </div>
     <div class="points">
       <div class="point"><b>One recording, both documents.</b><span>The dictation that writes the SOAP note also drafts the chart. No second pass.</span></div>
