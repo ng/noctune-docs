@@ -1,4 +1,3 @@
-import { Roboto } from 'next/font/google'
 import Image from 'next/image'
 import { AppStoreBadge } from './app-store-badge'
 import { ChromeWebStoreBadge } from './chrome-web-store-badge'
@@ -35,10 +34,8 @@ const LEGAL_LINKS = [
   { label: 'Do Not Sell My Info', href: `${BRAND_URL}/do-not-sell` },
 ]
 
-// The marketing footer's typeface and weights (@fontsource/roboto 400/500/700 there).
-const roboto = Roboto({ subsets: ['latin'], weight: ['400', '500', '700'], display: 'swap' })
-
-export const footerClassName = `${styles.footer} ${roboto.className}`
+// The footer uses the docs' own typeface; it doesn't load the marketing site's Roboto.
+export const footerClassName = styles.footer
 
 function LinkColumn({ title, links }: { title: string; links: { label: string; href: string }[] }) {
   return (
