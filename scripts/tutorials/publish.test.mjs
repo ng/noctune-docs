@@ -122,6 +122,38 @@ test('write uploads approved clean videos and posters, skips pending ones, and i
   assert.equal(store.calls.filter((call) => call === 'put-object').length, 2)
 })
 
+test('an already published episode without local files keeps its receipt entry', async () => {
+  const delivery = fixture(['done'])
+  const captionsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'tutorial-captions-'))
+  const store = fakeStore()
+  const old = { title: 'Old', url: 'https://docs-media.noctune.ai/assets/x/old.mp4' }
+  const logs = []
+  const result = await publish({
+    ...base(delivery, store, captionsDir),
+    log: (line) => logs.push(line),
+    catalog: { version: 1, episodes: [episode('old', approved), episode('done', approved)] },
+    previous: { version: 1, videos: { old } },
+    write: true,
+  })
+  assert.deepEqual(result.videos.old, old)
+  assert.equal(result.videos.done.sha256, sha('video-done'))
+  assert.ok(logs.some((line) => line.startsWith('[kept] old')))
+})
+
+test('a new approval without local files fails before any upload', async () => {
+  const delivery = fixture([])
+  const store = fakeStore()
+  await assert.rejects(
+    publish({
+      ...base(delivery, store, os.tmpdir()),
+      catalog: { version: 1, episodes: [episode('fresh', approved)] },
+      write: true,
+    }),
+    /fresh: approved but not in/,
+  )
+  assert.equal(store.calls.length, 0)
+})
+
 test('dry run makes no AWS calls and keeps the previous receipt', async () => {
   const delivery = fixture(['done'])
   const store = fakeStore()

@@ -426,10 +426,11 @@ async function installPlanRewriteFixture(page) {
 // Dental charts (episode 15, early preview). The samples are in the capture
 // user's personal workspace; each encounter plays its committed synthetic-speech
 // recording of an invented dictation, served locally (capture/support/dental-samples.mjs).
-// Written for the UI after Core's dental charting follow-up: the "Dental Chart"
-// tab, quadrant headings, and play/pause on a quote in the tooth popover.
+// Written for the UI of Core 94049ec5: tooth rows beside the mouth on callout
+// lines, the tooth editor as a side-pane tab, Correct / Incorrect review, the
+// banner's tooth list, and tooth notes under the chart.
 const dentalDisclosure = 'Early preview · sample dictation'
-const dictationLabel = 'Sample dictation · synthetic voice'
+const dictationLabel = 'Sample dictation'
 
 async function dentalSetup(page, ctx) {
   await usePersonalWorkspace(page.context(), ctx.baseURL)
@@ -529,20 +530,50 @@ const dentalShots = {
     },
     act: async (page) => {
       const panel = page.getByTestId('dental-chart-panel')
-      await wait(3500)
-      await scrollTo(page.getByRole('heading', { name: 'Canine dental chart' }))
-      await wait(3500)
-      await panel.getByRole('heading', { name: 'Upper right quadrant' }).hover()
+      const callouts = panel.getByTestId('dental-chart-callouts')
       await wait(2500)
-      await panel.locator('button[data-tooth="104"]').first().hover()
-      await wait(3000)
-      await scrollTo(panel.getByLabel('Chart legend'), 'center')
+      // Every tooth has a line beside the mouth, on a line to its tooth
+      await scrollTo(page.getByRole('heading', { name: 'Canine dental chart' }), 'center')
+      await wait(2500)
+      await callouts.locator('[data-tooth="108"]').first().hover()
+      await wait(2000)
+      // A code said in words, with its AVDC definition (409: complicated crown fracture)
+      const code = callouts.getByText('T/FX/CCF', { exact: true }).first()
+      await scrollTo(code, 'center')
+      await wait(1200)
+      await code.hover()
+      await expect(page.getByRole('tooltip')).toContainText('exposes the pulp')
+      await wait(5500)
+      // A tooth it is unsure of carries a Review mark on its line
+      const flagged = callouts.locator('[data-tooth="208"]').first()
+      await scrollTo(flagged, 'center')
+      await wait(800)
+      await flagged.hover()
       await wait(4000)
-      await scrollTo(panel.getByTestId('dental-review-banner'))
-      await wait(1500)
-      await point(panel.getByLabel('Next item to review'))
+    },
+  },
+  // Long findings are written once as a tooth note under the chart, and again in
+  // the side pane's Tooth Notes tab; a row's asterisk points at its note.
+  'dental-notes': {
+    path: encounter(DENTAL.murphy.id),
+    setup: dentalSetup,
+    reset: (db) => resetDentalChart(db, DENTAL.murphy),
+    disclosure: dentalDisclosure,
+    ready: async (page) => {
+      await dentalEncounterReady(page, DENTAL.murphy)
+      await openDentalChart(page)
+    },
+    act: async (page) => {
+      const panel = page.getByTestId('dental-chart-panel')
+      await wait(2000)
+      await point(page.getByRole('tab', { name: 'Tooth Notes', exact: true }))
+      await expect(page.getByTestId('dental-chart-notes-beside')).toBeVisible()
       await wait(2500)
-      await point(panel.getByLabel('Next item to review'))
+      await scrollTo(panel.getByTestId('dental-chart-notes'), 'center')
+      await wait(2500)
+      await panel.getByTestId('dental-chart-callouts').locator('[data-tooth="409"]').first().hover()
+      await wait(3000)
+      await panel.getByTestId('dental-chart-callouts').locator('[data-tooth="208"]').first().hover()
       await wait(3000)
     },
   },
@@ -564,7 +595,7 @@ const dentalShots = {
       const tooth = panel.locator('button[data-tooth="104"]').first()
       await tooth.scrollIntoViewIfNeeded()
       await point(tooth)
-      const editor = page.getByRole('dialog', { name: /^104 · / })
+      const editor = page.getByRole('dialog', { name: /^104 / })
       await expect(editor).toBeVisible()
       await wait(4000)
       await point(editor.getByRole('button', { name: /^Play/ }).first())
@@ -596,23 +627,31 @@ const dentalShots = {
       const tooth = panel.locator('button[data-tooth="104"]').first()
       await tooth.scrollIntoViewIfNeeded()
       await point(tooth)
-      const editor = page.getByRole('dialog', { name: /^104 · / })
+      const editor = page.getByRole('dialog', { name: /^104 / })
       await expect(editor).toBeVisible()
       await expect(editor.getByText(/^Flagged for review:/).first()).toBeVisible()
       await wait(3000)
-      // Mark reviewed saves the tooth and clears its flags in one step
-      await point(editor.getByRole('button', { name: 'Mark reviewed', exact: true }))
-      await expect(editor).toBeHidden()
+      // Correct says the tooth is right as charted and clears its flags
+      await point(editor.getByRole('button', { name: 'Correct', exact: true }))
+      const banner = panel.getByTestId('dental-review-banner')
+      await expect(banner).toContainText('2 teeth need review')
+      await wait(2000)
+      await scrollTo(banner)
       await wait(1500)
+      // The banner's list jumps to any flagged tooth
+      await point(banner.getByRole('combobox'))
+      await expect(page.getByRole('listbox')).toBeVisible()
+      await wait(3000)
+      await page.keyboard.press('Escape')
+      await wait(800)
       const header = panel.getByTestId('dental-chart-header')
-      await scrollTo(header)
       await expect(header).toContainText(/Resolve \d+ review flags? to confirm/)
       // Disabled buttons take no pointer events; move over it instead of hovering
-      const confirm = await header.getByRole('button', { name: 'Confirm chart' }).boundingBox()
+      const confirm = await header.getByRole('button', { name: 'Confirm Chart' }).boundingBox()
       await page.mouse.move(confirm.x + confirm.width / 2, confirm.y + confirm.height / 2, {
         steps: 12,
       })
-      await wait(5000)
+      await wait(4000)
     },
   },
   'dental-compare-cat': {
@@ -652,18 +691,67 @@ const dentalShots = {
     },
     act: async (page) => {
       const header = page.getByTestId('dental-chart-header')
-      await wait(3000)
-      await point(header.getByRole('button', { name: 'Confirm chart' }))
+      await wait(2000)
+      await point(header.getByRole('button', { name: 'Confirm Chart' }))
       await expect(header).toContainText('Confirmed')
-      await wait(4000)
+      await wait(2200)
       await point(header.getByRole('button', { name: 'Download' }))
       await expect(page.getByRole('menuitem', { name: /Download PDF/ })).toBeVisible()
       await page.getByRole('menuitem', { name: /Download PDF/ }).hover()
-      await wait(2500)
+      await wait(3000)
       await page.getByRole('menuitem', { name: /Download image/ }).hover()
-      await wait(2500)
+      await wait(3500)
       await page.keyboard.press('Escape')
       await wait(2000)
+    },
+  }, // The confirmed chart goes out with the discharge as a PDF. The chart is
+  // confirmed off camera in \`ready\`; the email is never sent.
+  'dental-send-cat': {
+    path: encounter(DENTAL.tigger.id),
+    setup: dentalSetup,
+    reset: (db) => resetDentalChart(db, DENTAL.tigger),
+    restore: (db) => resetDentalChart(db, DENTAL.tigger),
+    disclosure: dentalDisclosure,
+    ready: async (page) => {
+      await dentalEncounterReady(page, DENTAL.tigger)
+      await openDentalChart(page)
+      const header = page.getByTestId('dental-chart-header')
+      await header.getByRole('button', { name: 'Confirm Chart' }).click()
+      await expect(header).toContainText('Confirmed')
+      await page.getByRole('tab', { name: 'Discharge Notes', exact: true }).click()
+      await expect(page.getByRole('button', { name: 'Send Email' })).toBeVisible()
+      // Confirming just now makes the sample discharge older than its chart; the
+      // notice is about the sample's history, not the send, so close it off camera.
+      const notice = page.getByTestId('discharge-chart-out-of-date')
+      await expect(notice).toBeVisible({ timeout: 15000 })
+      await notice.getByRole('button', { name: 'Close' }).click()
+      await expect(notice).toBeHidden()
+    },
+    act: async (page) => {
+      await wait(1200)
+      await point(page.getByRole('button', { name: 'Send Email' }))
+      await point(page.getByRole('menuitem', { name: /Send discharge notes/ }))
+      const dialog = page.getByRole('dialog')
+      await expect(
+        dialog.getByRole('heading', { name: 'Send Discharge Notes', exact: true }),
+      ).toBeVisible()
+      await wait(1000)
+      const to = dialog.getByLabel('To')
+      await point(to, 250)
+      await to.pressSequentially('tiggers.owner@example.test', { delay: 30 })
+      await to.press('Enter')
+      await wait(900)
+      const attach = dialog.getByTestId('dental-chart-attach')
+      await attach.evaluate((element) =>
+        element.scrollIntoView({ block: 'center', behavior: 'smooth' }),
+      )
+      await wait(1200)
+      const box = attach.getByRole('checkbox', { name: 'Attach dental chart (PDF)' })
+      await point(box)
+      await expect(box).toBeChecked()
+      // Hold on the ticked box to the end of the scene. The email is never sent;
+      // the shot ends with the dialog open and \`restore\` resets the chart.
+      await wait(12000)
     },
   },
 }

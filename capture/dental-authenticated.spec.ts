@@ -101,7 +101,7 @@ async function openToothEditor(page: Page, panel: ReturnType<Page['locator']>, t
   const button = panel.locator(`button[data-tooth="${tooth}"]`).first()
   await button.scrollIntoViewIfNeeded()
   await button.click()
-  const editor = page.getByRole('dialog', { name: new RegExp(`^${tooth} · `) })
+  const editor = page.getByRole('dialog', { name: new RegExp(`^${tooth} `) })
   await expect(editor).toBeVisible()
   return editor
 }
@@ -114,6 +114,24 @@ function dentalCallout(page: Page) {
 /** Scrolls the note pane so an element sits at the top of the viewport. */
 async function scrollToTop(page: Page, locator: ReturnType<Page['locator']>): Promise<void> {
   await locator.evaluate((element) => element.scrollIntoView({ block: 'start' }))
+  await page.waitForTimeout(300)
+}
+
+/**
+ * Scrolls the chart so an element sits just below the review banner, which
+ * stays stuck to the top of the chart while it scrolls.
+ */
+async function scrollBelowBanner(
+  page: Page,
+  panel: ReturnType<Page['locator']>,
+  locator: ReturnType<Page['locator']>,
+): Promise<void> {
+  const banner = panel.getByTestId('dental-review-banner')
+  const height = (await banner.count()) ? ((await banner.boundingBox())?.height ?? 0) : 0
+  await locator.evaluate((element, top) => {
+    ;(element as HTMLElement).style.scrollMarginTop = `${top}px`
+    element.scrollIntoView({ block: 'start' })
+  }, height + 12)
   await page.waitForTimeout(300)
 }
 
@@ -167,8 +185,8 @@ test('dental charts — full canine exam with review flags', async ({ page }) =>
   const panel = await openDentalChart(page)
   await expect(panel.getByTestId('dental-chart-header')).toContainText('Draft: not yet confirmed')
   await expect(panel.getByText('Remaining teeth normal')).toBeVisible()
-  await expect(panel.getByRole('heading', { name: 'Upper right quadrant' })).toBeVisible()
-  await scrollToTop(page, panel.getByRole('heading', { name: 'Canine dental chart' }))
+  await expect(panel.getByTestId('dental-chart-callouts')).toBeVisible()
+  await scrollBelowBanner(page, panel, panel.getByRole('heading', { name: 'Canine dental chart' }))
   await savePageScreenshot(page, item)
 })
 
@@ -195,8 +213,9 @@ test('dental charts — tooth editor with a flag, a quote to play and the probin
   await expect(editor.getByText(/To await/)).toBeVisible()
   await expect(editor.getByRole('button', { name: /^Play/ }).first()).toBeVisible()
   await expect(editor.getByText(/^Flagged for review:/).first()).toBeVisible()
-  await expect(editor.getByRole('button', { name: 'Mark reviewed' })).toBeVisible()
-  const position = editor.getByRole('group', { name: 'Where the deepest pocket was probed' })
+  await expect(editor.getByRole('button', { name: 'Correct', exact: true })).toBeVisible()
+  await expect(editor.getByRole('button', { name: 'Incorrect', exact: true })).toBeVisible()
+  const position = editor.getByRole('group', { name: 'Where it was probed' })
   await expect(position.getByRole('button', { name: 'Buccal', exact: true })).toHaveAttribute(
     'aria-pressed',
     'true',
@@ -220,7 +239,7 @@ test('dental charts — feline chart with tooth resorption', async ({ page }) =>
   const panel = await openDentalChart(page)
   await expect(panel.getByRole('heading', { name: 'Feline dental chart' })).toBeVisible()
   await expect(panel.getByText(/resorption/i).first()).toBeAttached()
-  await scrollToTop(page, panel.getByRole('heading', { name: 'Feline dental chart' }))
+  await scrollBelowBanner(page, panel, panel.getByRole('heading', { name: 'Feline dental chart' }))
   await savePageScreenshot(page, item)
 })
 
@@ -254,7 +273,7 @@ test('dental charts — a confirmed chart', async ({ page }) => {
   const header = panel.getByTestId('dental-chart-header')
   await expect(header).toContainText('Confirmed')
   await expect(header).toContainText('Dr. Avery Morgan')
-  await expect(header.getByRole('button', { name: 'Confirm chart' })).toHaveCount(0)
+  await expect(header.getByRole('button', { name: 'Confirm Chart' })).toHaveCount(0)
   await savePageScreenshot(page, item)
 })
 
@@ -265,7 +284,7 @@ test('dental charts — Download menu marks a draft', async ({ page }) => {
   await panel.getByTestId('dental-chart-header').getByRole('button', { name: 'Download' }).click()
   await expect(page.getByRole('menuitem', { name: /Download PDF/ })).toBeVisible()
   await expect(page.getByRole('menuitem', { name: /Download image/ })).toBeVisible()
-  await expect(page.getByText('Marked "Draft": not yet confirmed').first()).toBeVisible()
+  await expect(page.getByText('Starts with a DRAFT line: not yet confirmed')).toBeVisible()
   await savePageScreenshot(page, item)
 })
 
@@ -342,4 +361,121 @@ test('dental charts — the sample chart from the discovery card', async ({ page
   await expect(dialog.getByRole('heading', { name: 'Canine dental chart' })).toBeVisible()
   await expect(dialog.getByTestId('dental-chart-svg')).toBeVisible()
   await savePageScreenshot(page, item)
+})
+
+test('dental charts — the review banner tooth list', async ({ page }) => {
+  const item = capture('dental-review-list')
+  await openDentalEncounter(page, item.route, DENTAL.murphy.patient)
+  const panel = await openDentalChart(page)
+  const banner = panel.getByTestId('dental-review-banner')
+  await expect(banner).toContainText('3 teeth need review')
+  await banner.getByRole('combobox').click()
+  const list = page.getByRole('listbox')
+  await expect(list.getByRole('option')).toHaveCount(3)
+  await expect(list.getByRole('option', { name: /^208 · / })).toBeVisible()
+  await savePageScreenshot(page, item)
+})
+
+test('dental charts — tooth notes under the chart and in the side pane', async ({ page }) => {
+  const item = capture('dental-tooth-notes')
+  await openDentalEncounter(page, item.route, DENTAL.murphy.patient)
+  const panel = await openDentalChart(page)
+  await page.getByRole('tab', { name: 'Tooth Notes', exact: true }).click()
+  const beside = page.getByTestId('dental-chart-notes-beside')
+  await expect(beside).toBeVisible()
+  const notes = panel.getByTestId('dental-chart-notes')
+  await expect(notes).toBeVisible()
+  await notes.evaluate((element) => element.scrollIntoView({ block: 'end' }))
+  await page.waitForTimeout(300)
+  // Pointing at a row outlines the note its free text went to
+  const row = panel.getByTestId('dental-chart-callouts').locator('[data-tooth="409"]').first()
+  if (await row.isVisible()) await row.hover()
+  await page.waitForTimeout(400)
+  await savePageScreenshot(page, item)
+})
+
+test('dental charts — an AVDC code said in words', async ({ page }) => {
+  const item = capture('dental-avdc-definition')
+  await openDentalEncounter(page, item.route, DENTAL.murphy.patient)
+  const panel = await openDentalChart(page)
+  const callouts = panel.getByTestId('dental-chart-callouts')
+  // 409: a complicated crown fracture, extracted
+  const code = callouts.getByText('T/FX/CCF', { exact: true }).first()
+  await code.evaluate((element) => element.scrollIntoView({ block: 'center' }))
+  await page.waitForTimeout(300)
+  await code.hover()
+  const tooltip = page.getByRole('tooltip')
+  await expect(tooltip).toBeVisible()
+  await expect(tooltip).toContainText('exposes the pulp')
+  await savePageScreenshot(page, item)
+})
+
+// Marketing sources: the same sample encounters at twice the pixel density, on
+// a tall window so a whole mouth fits, cut to single parts of the real UI.
+// Written to .capture/marketing/dental/ (ignored by Git); the marketing
+// templates embed them unaltered. Nothing here is a docs screenshot.
+/** The ignored folder the marketing sources are written to */
+function marketingDir(): string {
+  return path.resolve(test.info().config.rootDir, '..', '.capture/marketing/dental')
+}
+
+test.describe('dental charts — marketing sources', () => {
+  test.use({ deviceScaleFactor: 2, viewport: { width: 1600, height: 2300 } })
+
+  /** Saves a part of the page with a margin, so nothing is cut at its edge. */
+  async function saveElement(page: Page, locator: ReturnType<Page['locator']>, name: string) {
+    const outDir = marketingDir()
+    await fs.mkdir(outDir, { recursive: true })
+    await locator.scrollIntoViewIfNeeded()
+    await page.waitForTimeout(400)
+    const box = await locator.boundingBox()
+    if (!box) throw new Error(`${name}: nothing to capture`)
+    const pad = 12
+    await page.screenshot({
+      path: path.join(outDir, `${name}.png`),
+      animations: 'disabled',
+      caret: 'hide',
+      clip: {
+        x: Math.max(0, box.x - pad),
+        y: Math.max(0, box.y - pad),
+        width: box.width + pad * 2,
+        height: box.height + pad * 2,
+      },
+    })
+  }
+
+  test('dental charts — marketing sources, dog', async ({ page }) => {
+    await openDentalEncounter(page, `/encounters/${DENTAL.murphy.id}`, DENTAL.murphy.patient)
+    const panel = await openDentalChart(page)
+    await page.addStyleTag({ content: 'nextjs-portal { display: none !important; }' })
+    const callouts = panel.getByTestId('dental-chart-callouts')
+    await saveElement(page, callouts, 'dog-callouts')
+    await saveElement(page, callouts.locator('[data-tooth="208"]').first(), 'dog-line-208')
+    await saveElement(page, panel.getByTestId('dental-review-banner'), 'dog-review-banner')
+    await saveElement(page, panel.getByTestId('dental-chart-notes'), 'dog-tooth-notes')
+    await saveElement(page, page.getByRole('region', { name: 'Located findings' }), 'dog-located')
+    await page.screenshot({
+      path: path.join(marketingDir(), 'dog-page.png'),
+      animations: 'disabled',
+    })
+    await saveElement(page, callouts.locator('[data-tooth="108"]').first(), 'dog-line-108')
+    // What was said about 108, as the tooth's editor quotes it, for the flyer
+    const first = await openToothEditor(page, panel, 108)
+    const quote = first.getByText(/“.+”/).first()
+    await expect(quote).toBeVisible()
+    const said = (await quote.innerText()).slice((await quote.innerText()).indexOf('“'))
+    await fs.writeFile(path.join(marketingDir(), 'dog-quote-108.txt'), `${said}\n`)
+    const editor = await openToothEditor(page, panel, 208)
+    await saveElement(page, editor, 'dog-tooth-editor')
+  })
+
+  test('dental charts — marketing sources, cat', async ({ page }) => {
+    await openDentalEncounter(page, `/encounters/${DENTAL.tigger.id}`, DENTAL.tigger.patient)
+    const panel = await openDentalChart(page)
+    await page.addStyleTag({ content: 'nextjs-portal { display: none !important; }' })
+    await saveElement(page, panel.getByTestId('dental-chart-callouts'), 'cat-callouts')
+    const notes = panel.getByTestId('dental-chart-notes')
+    if (await notes.count()) await saveElement(page, notes, 'cat-tooth-notes')
+    await saveElement(page, page.getByRole('region', { name: 'Located findings' }), 'cat-located')
+  })
 })

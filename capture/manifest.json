@@ -356,6 +356,24 @@
     "docs": ["content/encounters/dental-charts.mdx"]
   },
   {
+    "id": "dental-review-list",
+    "route": "/encounters/5c81afb0-47f7-5d5b-aff2-58376539ac28",
+    "output": "public/screenshots/encounters/dental/review-list.webp",
+    "docs": ["content/encounters/dental-charts.mdx"]
+  },
+  {
+    "id": "dental-tooth-notes",
+    "route": "/encounters/5c81afb0-47f7-5d5b-aff2-58376539ac28",
+    "output": "public/screenshots/encounters/dental/tooth-notes.webp",
+    "docs": ["content/encounters/dental-charts.mdx"]
+  },
+  {
+    "id": "dental-avdc-definition",
+    "route": "/encounters/5c81afb0-47f7-5d5b-aff2-58376539ac28",
+    "output": "public/screenshots/encounters/dental/avdc-definition.webp",
+    "docs": ["content/encounters/dental-charts.mdx"]
+  },
+  {
     "id": "dental-located-findings",
     "route": "/encounters/63867eed-0f59-568d-a86d-22bb596aa440",
     "output": "public/screenshots/encounters/dental/located-findings.webp",

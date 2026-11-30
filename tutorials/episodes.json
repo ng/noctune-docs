@@ -300,8 +300,9 @@
       "output": ".tutorial-output/dental-charts-web",
       "post": "social/linkedin/15-dental-charts.md",
       "review": {
-        "framesChecked": false,
-        "listened": false
+        "framesChecked": true,
+        "listened": true,
+        "listenedBy": "Jonathan Ng"
       }
     }
   ]
