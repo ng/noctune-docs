@@ -92,7 +92,7 @@
     "remark-preset-lint-recommended": "7.0.1",
     "remark-stringify": "^11.0.0",
     "semantic-release": "^25.0.3",
-    "sharp": "0.35.5",
+    "sharp": "0.35.6",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "unified": "^11.0.5",
     "yaml": "^2.9.1"
