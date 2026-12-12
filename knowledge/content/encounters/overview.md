@@ -69,7 +69,9 @@ The status displayed on an individual row can be more specific, such as **Transc
 
 ## Filter, date, and search
 
-Use **All**, **Needs review**, **In progress**, **Completed**, and **Issues** to narrow the queue. The date control can limit results to a recent range or show **All time**.
+Use **All**, **Needs review**, **In progress**, **Completed**, and **Issues** to narrow the queue. Each tab shows how many encounters it holds for the selected dates. The date control can limit results to a recent range or show **All time**.
+
+The list shows 20 encounters at a time, newest first. The footer shows which encounters are on screen and the total, such as **1–20 of 140 encounters**. Use the page numbers to reach older visits. Filters, dates, and search apply to every encounter in the workspace, not only the page on screen.
 
 Search on the Encounters page matches the patient name or source audio filename. It does not search the transcript, owner name, or teammate name. To search indexed SOAP notes and transcripts by meaning, use [global search](../navigation-and-search.md#meaning-based-encounter-search) in the top bar.
 

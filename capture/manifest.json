@@ -163,9 +163,21 @@
     "docs": ["content/patients.mdx"]
   },
   {
+    "id": "patients-pager",
+    "route": "/patients",
+    "output": "public/screenshots/patients/pager.webp",
+    "docs": ["content/patients.mdx"]
+  },
+  {
     "id": "patients-add",
     "route": "/patients",
     "output": "public/screenshots/patients/add-patient.webp",
+    "docs": ["content/patients.mdx"]
+  },
+  {
+    "id": "patients-edit",
+    "route": "/patients/d0c50000-0000-4000-8000-000000000101",
+    "output": "public/screenshots/patients/edit-patient.webp",
     "docs": ["content/patients.mdx"]
   },
   {

@@ -18,7 +18,7 @@ Choose **Start an encounter** in the right rail or **New Encounter** in the top 
 
 ## Encounter board
 
-The encounter board starts on today. Use the arrows to move by day, or choose the date control to select a day or range. Filter the visible rows with **All**, **Mine**, **Unsigned**, and **Needs retry**. Choose an encounter to open its SOAP note, transcript, messages, and patient context.
+The encounter board starts on today. Use the arrows to move by day, or choose the date control to select a day or range. Filter the visible rows with **All**, **Mine**, **Not marked complete**, and **Not processed**. Choose an encounter to open its SOAP note, transcript, messages, and patient context. To see every encounter, choose **View all encounters** at the bottom right of the board. It opens the [Encounters](encounters/overview.md) page.
 
 ## Messages
 
