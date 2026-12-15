@@ -401,6 +401,7 @@ async function mockUnreadMessagesCount(page: Page, totalCount: number): Promise<
 test('dashboard — populated overview', async ({ page }) => {
   const item = requireCapture('dashboard-overview')
   await openPopulatedDashboard(page, item.route)
+  await expect(page.getByRole('link', { name: 'View all encounters' })).toBeVisible()
   await savePageScreenshot(page, item)
 })
 
@@ -736,8 +737,19 @@ test('patients — searchable patient list', async ({ page }) => {
   const item = capture('patients-list')
   await openProductPage(page, item.route)
   await expect(page.getByRole('heading', { name: 'Patient Records' })).toBeVisible()
-  await expect(page.getByText('Showing 5 of 5 patients', { exact: true })).toBeVisible()
-  await expect(page.getByRole('button', { name: 'View patient Jasper' })).toBeVisible()
+  await expect(page.getByText('Showing 1–20 of 29 patients', { exact: true })).toBeAttached()
+  await expect(page.getByRole('button', { name: 'View patient Apollo' })).toBeVisible()
+  await savePageScreenshot(page, item)
+})
+
+test('patients — page selector below the list', async ({ page }) => {
+  const item = capture('patients-pager')
+  await openProductPage(page, item.route)
+  const pager = page.getByRole('navigation', { name: 'pagination navigation' })
+  await pager.scrollIntoViewIfNeeded()
+  await expect(pager).toBeInViewport()
+  await expect(page.getByText('Showing 1–20 of 29 patients', { exact: true })).toBeInViewport()
+  await expect(page.getByRole('button', { name: 'View patient Mochi' })).toBeInViewport()
   await savePageScreenshot(page, item)
 })
 
@@ -749,6 +761,17 @@ test('patients — Add Patient dialog', async ({ page }) => {
   await expect(dialog.getByRole('heading', { name: 'Add Patient' })).toBeVisible()
   await dialog.getByLabel('Patient Name').fill('Poppy')
   await expect(dialog.getByRole('button', { name: 'Add Patient' })).toBeEnabled()
+  await savePageScreenshot(page, item)
+})
+
+test('patients — Edit Patient dialog from the profile', async ({ page }) => {
+  const item = capture('patients-edit')
+  await openProductPage(page, item.route)
+  await expect(page.getByText('4.6', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Edit patient' }).click()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog.getByRole('heading', { name: 'Edit Patient' })).toBeVisible()
+  await expect(dialog.getByLabel('Patient Name')).toHaveValue('Mochi')
   await savePageScreenshot(page, item)
 })
 

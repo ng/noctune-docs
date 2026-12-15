@@ -8,7 +8,17 @@ description: Follow each patient across visits.
 
 Patient Records brings each animal's encounters and extracted clinical trends together. Use **All Patients**, **Active**, or **Recent**, and search by patient or owner details.
 
-![Patient Records page with patient counts, filters, search, flagged indicator, encounter totals, and row actions](https://docs.noctune.ai/screenshots/patients/list.webp)
+![Patient Records page with patient counts, filters, search, and Edit and Delete actions on each row](https://docs.noctune.ai/screenshots/patients/list.webp)
+
+## Find a patient
+
+The list shows 20 patients at a time, sorted by name. The footer shows which patients are on screen and the total, such as **Showing 1–20 of 75 patients**. Use the page numbers beside it to see the rest.
+
+![Bottom of the Patient Records list showing 1–20 of 29 patients and the page selector](https://docs.noctune.ai/screenshots/patients/pager.webp)
+
+Search looks through every patient in the workspace, not just the page on screen. Type part of a patient's name or the owner's details, and the results replace the list. Clear the search box to return to the full list.
+
+If you belong to a practice, the list shows the patients of the workspace selected in the workspace switcher. Switch to your personal workspace or another practice to see their patients.
 
 ## Add a patient
 
@@ -34,6 +44,10 @@ An encounter's **Past Encounters** tab keeps the patient's earlier clinical summ
 
 ![Past Encounters panel showing Mochi's earlier wellness and new-patient visits](https://docs.noctune.ai/screenshots/encounters/detail/past-encounters.webp)
 
-## Rename or remove a patient
+## Edit or remove a patient
 
-Use the pencil action in the list or profile to rename a patient. The trash action in the list opens **Remove Patient**. Removal archives the patient so it no longer appears in the active list; existing transcripts and SOAP notes are not deleted.
+To change a patient's name, choose the pencil (**Edit**) at the right of the patient's row in the list, next to the trash icon. On the patient's profile, the same pencil sits beside **Email owner**. Either one opens **Edit Patient**. Change the name and choose **Save**.
+
+![Edit Patient dialog open over Mochi's profile with the patient name ready to change](https://docs.noctune.ai/screenshots/patients/edit-patient.webp)
+
+The trash action in the list opens **Remove Patient**. Removal archives the patient so it no longer appears in the active list; existing transcripts and SOAP notes are not deleted.
