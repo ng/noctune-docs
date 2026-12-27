@@ -30,6 +30,8 @@ When the encounter moves to **Needs review**, open it and verify the SOAP note a
 
 ![Ready encounter with the generated SOAP note beside the speaker-labeled transcript](https://docs.noctune.ai/screenshots/encounters/detail/overview.webp)
 
+If the encounter includes a [body map](body-maps.md) or [dental chart](dental-charts.md), review it alongside the note.
+
 ### 4. Edit and save
 
 Edit any section that needs a correction, then choose **Save**. Saving records an audited edit and locks that section against later recordings, but keeps the encounter open until you complete it.
