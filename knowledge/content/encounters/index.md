@@ -1,5 +1,7 @@
 # content/encounters
 
+- [Body Maps](body-maps.md) - Review a draft body map, correct a marker’s location, and see a sample PDF from a fictional canine visit.
+
 - [Collaborative Notes](collaborative-notes.md) - Work on one SOAP note as a team. Technicians and veterinarians can add recordings and edit the same note without overwriting each other's work.
 
 - [Dental Charts (early preview)](dental-charts.md) - Get a per-tooth dental chart from a dictated dog or cat dental exam, then read, edit, review, confirm, compare, download, and email it. Early preview.

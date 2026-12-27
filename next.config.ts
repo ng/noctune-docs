@@ -25,6 +25,11 @@ export default withNextra({
   async redirects() {
     return [
       {
+        source: '/samples/body-map.pdf',
+        destination: 'https://www.noctune.ai/samples/body-map.pdf',
+        permanent: false,
+      },
+      {
         source: '/chrome-extension',
         destination: '/browser-extension',
         permanent: true,
